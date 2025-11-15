@@ -1,6 +1,6 @@
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-23.05";
+    nixpkgs.url = "github:NixOS/nixpkgs?ref=nixos-unstable";
     flake-utils.url = "github:numtide/flake-utils";
 
     PyQt6-stubs_src.url = "github:python-qt-tools/PyQt6-stubs";
@@ -17,6 +17,9 @@
           name = "PyQt5-stubs";
           src = PyQt6-stubs_src;
 
+          pyproject = true;
+          build-system = [ pythonPackages.setuptools ];
+
           nativeCheckInputs = with pythonPackages; [
             libcst
             mypy
@@ -32,6 +35,9 @@
             version = "0.0.0";
 
             src = ./.;
+
+            pyproject = true;
+            build-system = [ pythonPackages.setuptools ];
 
             doCheck = true;
 
