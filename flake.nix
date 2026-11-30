@@ -41,9 +41,10 @@
 
             doCheck = true;
 
-            makeWrapperArgs = [
-              "\${qtWrapperArgs[@]}"
-            ];
+            dontWrapQtApps = true;
+            preFixup = ''
+              makeWrapperArgs+=("''${qtWrapperArgs[@]}")
+            '';
 
             checkPhase = ''
               runHook preCheck
