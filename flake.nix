@@ -32,7 +32,7 @@
 
           overscanfix = pythonPackages.buildPythonPackage rec {
             pname = "overscanfix";
-            version = "0.0.0";
+            version = "0.1.0";
 
             src = ./.;
 
